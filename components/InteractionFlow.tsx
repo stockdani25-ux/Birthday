@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, X, Circle, Sparkles } from 'lucide-react';
+import { Cake, X, Circle, Sparkles } from 'lucide-react';
 
 // --- Background Particles ---
-const BackgroundHearts = () => {
+const BackgroundCakes = () => {
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
 
@@ -34,9 +34,9 @@ const BackgroundHearts = () => {
                         delay: i * 2,
                         ease: "linear"
                     }}
-                    className="absolute text-red-500/10"
+                    className="absolute text-amber-500/10"
                 >
-                    <Heart size={30} fill="currentColor" />
+                    <Cake size={30} fill="currentColor" />
                 </motion.div>
             ))}
         </div>
@@ -61,27 +61,27 @@ const LoveModeStep = ({ onComplete }: { onComplete: () => void }) => {
             exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
             className="flex flex-col items-center justify-center relative z-10"
         >
-            <div className={`backdrop-blur-2xl p-12 rounded-[3rem] transition-all duration-1000 ease-in-out flex flex-col items-center space-y-10 border border-white/10 ${isOn ? 'bg-red-500/10 shadow-[0_0_80px_rgba(239,68,68,0.2)] border-red-500/20' : 'bg-white/5 shadow-2xl'}`}>
+            <div className={`backdrop-blur-2xl p-12 rounded-[3rem] transition-all duration-1000 ease-in-out flex flex-col items-center space-y-10 border border-white/10 ${isOn ? 'bg-amber-500/10 shadow-[0_0_80px_rgba(245,158,11,0.2)] border-amber-500/20' : 'bg-white/5 shadow-2xl'}`}>
                 <div className="relative">
                     <motion.div
                         animate={isOn ? {
                             scale: [1, 1.15, 1],
-                            filter: ['drop-shadow(0 0 0px rgba(239,68,68,0))', 'drop-shadow(0 0 20px rgba(239,68,68,0.6))', 'drop-shadow(0 0 0px rgba(239,68,68,0))']
+                            filter: ['drop-shadow(0 0 0px rgba(245,158,11,0))', 'drop-shadow(0 0 20px rgba(245,158,11,0.6))', 'drop-shadow(0 0 0px rgba(245,158,11,0))']
                         } : {}}
                         transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                     >
-                        <Heart className={`w-24 h-24 transition-all duration-1000 ${isOn ? 'text-red-500 fill-red-500' : 'text-white/10'}`} />
+                        <Cake className={`w-24 h-24 transition-all duration-1000 ${isOn ? 'text-amber-500 fill-amber-500' : 'text-white/10'}`} />
                     </motion.div>
                 </div>
 
                 <div className="flex flex-col items-center space-y-6">
                     <span className={`text-5xl font-playfair transition-colors duration-1000 ${isOn ? 'text-white' : 'text-white/40'}`}>
-                        Love mode
+                        birthday mode
                     </span>
 
                     <button
                         onClick={() => setIsOn(!isOn)}
-                        className={`group relative w-32 h-16 rounded-full transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] p-1.5 focus:outline-none ${isOn ? 'bg-red-500 shadow-[0_0_30px_rgba(239,68,68,0.5)]' : 'bg-white/10'
+                        className={`group relative w-32 h-16 rounded-full transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] p-1.5 focus:outline-none ${isOn ? 'bg-amber-500 shadow-[0_0_30px_rgba(245,158,11,0.5)]' : 'bg-white/10'
                             }`}
                     >
                         <motion.div
@@ -89,9 +89,9 @@ const LoveModeStep = ({ onComplete }: { onComplete: () => void }) => {
                             transition={{ type: "spring", stiffness: 400, damping: 30 }}
                             className="w-13 h-13 bg-white rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.2)] flex items-center justify-center pointer-events-none"
                         >
-                            <Heart
+                            <Cake
                                 size={24}
-                                className={`transition-colors duration-500 ${isOn ? "text-red-500 fill-red-500" : "text-gray-300"}`}
+                                className={`transition-colors duration-500 ${isOn ? "text-amber-500 fill-amber-500" : "text-gray-300"}`}
                             />
                         </motion.div>
 
@@ -185,10 +185,10 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
 
     useEffect(() => {
         if (winner === 'X') {
-            setMessage("Kamu Memenangkan");
+            setMessage("Happy Birthday");
             setTimeout(() => onComplete(), 3500); // Increased timeout to wait for staggered animation
         } else if (winner === 'O' || winner === 'draw') {
-            setMessage(winner === 'draw' ? "Seri! Coba lagi yaa ❤️" : "Hampir! Sekali lagi...");
+            setMessage(winner === 'draw' ? "Seri! Coba lagi yaa 🍰" : "Hampir! Sekali lagi...");
             setTimeout(() => {
                 setBoard(Array(9).fill(null));
                 setWinner(null);
@@ -217,19 +217,19 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
                         <AnimatePresence mode="wait">
                             {square === 'X' ? (
                                 <motion.div
-                                    key={winner === 'X' ? "heart" : "x"}
+                                    key={winner === 'X' ? "cake" : "x"}
                                     initial={{ scale: 0 }}
                                     animate={{ scale: 1 }}
                                     transition={winner === 'X' ? { delay: i * 0.15, type: 'spring' } : {}}
                                 >
                                     {winner === 'X' ?
-                                        <Heart className="w-12 h-12 text-red-500 fill-red-500 filter drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]" /> :
+                                        <Cake className="w-12 h-12 text-amber-500 fill-amber-500 filter drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]" /> :
                                         <X className="w-12 h-12 text-white/80" />
                                     }
                                 </motion.div>
                             ) : square === 'O' ? (
                                 <motion.div key="o" initial={{ scale: 0 }} animate={{ scale: 1 }}>
-                                    <Circle className="w-12 h-12 text-pink-300 opacity-50" />
+                                    <Circle className="w-12 h-12 text-amber-300 opacity-50" />
                                 </motion.div>
                             ) : null}
                         </AnimatePresence>
@@ -244,7 +244,7 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-4xl font-playfair text-white text-center drop-shadow-lg mt-4"
                     >
-                        Hatiku
+                        Selamat yaa!! 🎉
                     </motion.h2>
                 )}
             </AnimatePresence>
@@ -293,22 +293,22 @@ const LoveMeterStep = ({ onComplete }: { onComplete: () => void }) => {
                         strokeWidth="12"
                         strokeLinecap="round"
                     />
-                    {/* Progress Path (Red) */}
+                    {/* Progress Path (Amber/Gold) */}
                     <motion.path
                         d="M 10,100 A 90,90 0 0 1 190,100"
                         fill="none"
-                        stroke="url(#loveGradient)"
+                        stroke="url(#cakeGradient)"
                         strokeWidth="12"
                         strokeLinecap="round"
                         strokeDasharray={circumference}
                         animate={{ strokeDashoffset: dashOffset }}
                         transition={{ duration: 0.1, ease: "linear" }}
-                        style={{ filter: 'drop-shadow(0 0 8px rgba(239, 68, 68, 0.6))' }}
+                        style={{ filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.6))' }}
                     />
                     <defs>
-                        <linearGradient id="loveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#ef4444" />
-                            <stop offset="100%" stopColor="#ec4899" />
+                        <linearGradient id="cakeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#f59e0b" />
+                            <stop offset="100%" stopColor="#fbbf24" />
                         </linearGradient>
                     </defs>
                 </svg>
@@ -318,19 +318,19 @@ const LoveMeterStep = ({ onComplete }: { onComplete: () => void }) => {
                         animate={{ scale: [1, 1.1, 1] }}
                         transition={{ repeat: Infinity, duration: 2 }}
                     >
-                        <Heart className="w-16 h-16 text-red-500 fill-red-500 mb-2" />
+                        <Cake className="w-16 h-16 text-amber-500 fill-amber-500 mb-2" />
                     </motion.div>
                     <div className="text-6xl font-black text-white font-mono tracking-tighter">
-                        {progress}<span className="text-red-400 text-3xl">%</span>
+                        {progress}<span className="text-amber-400 text-3xl">%</span>
                     </div>
-                    <span className="text-2xl text-white/60 font-playfair italic mt-2 tracking-widest">Love Intensity</span>
+                    <span className="text-2xl text-white/60 font-playfair italic mt-2 tracking-widest">Cake Intensity</span>
                 </div>
             </div>
 
             {/* Progress Bar for consistency */}
             <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden border border-white/5">
                 <motion.div
-                    className="h-full bg-gradient-to-r from-red-500 to-pink-500"
+                    className="h-full bg-gradient-to-r from-amber-500 to-yellow-500"
                     animate={{ width: `${progress}%` }}
                 />
             </div>
@@ -340,7 +340,7 @@ const LoveMeterStep = ({ onComplete }: { onComplete: () => void }) => {
 
 // --- Step 4: Typewriter ---
 const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
-    const text = "Happy Valentine!!!!";
+    const text = "Di hari spesialmu ini, aku hanya ingin mengucap syukur karena bisa mengenalmu. Semoga kamu sehat dan bahagia selalu. dan apa yang kamu cita cita kan tercapai.happy birthday ndahh!! 🎂❤️";
     const [displayedText, setDisplayedText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -369,12 +369,12 @@ const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
             exit={{ opacity: 0, filter: 'blur(20px)' }}
             className="flex items-center justify-center p-8 relative z-10"
         >
-            <h1 className="text-5xl sm:text-8xl font-playfair text-white text-center leading-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-playfair text-white text-center leading-relaxed max-w-3xl px-6 text-justify">
                 {displayedText}
                 <motion.span
                     animate={{ opacity: [0, 1, 0] }}
                     transition={{ repeat: Infinity, duration: 0.8 }}
-                    className="inline-block w-2 sm:w-4 h-12 sm:h-20 bg-red-500 ml-2 align-middle"
+                    className="inline-block w-2 sm:w-3 h-8 sm:h-10 bg-amber-500 ml-2 align-middle"
                 />
             </h1>
         </motion.div>
@@ -387,10 +387,10 @@ export default function InteractionFlow({ onFlowComplete }: { onFlowComplete: ()
     return (
         <div className="fixed inset-0 z-50 bg-[#060010] flex items-center justify-center overflow-hidden">
             {/* Visual background layers */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15)_0%,transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.15)_0%,transparent_70%)]" />
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10" />
 
-            <BackgroundHearts />
+            <BackgroundCakes />
 
             <AnimatePresence mode="wait">
                 {step === 1 && (
@@ -408,8 +408,8 @@ export default function InteractionFlow({ onFlowComplete }: { onFlowComplete: ()
             </AnimatePresence>
 
             {/* Corner Glows */}
-            <div className="absolute -top-24 -left-24 w-96 h-96 bg-red-900/20 blur-[100px] rounded-full" />
-            <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-pink-900/20 blur-[100px] rounded-full" />
+            <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-900/20 blur-[100px] rounded-full" />
+            <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-yellow-900/20 blur-[100px] rounded-full" />
         </div>
     );
 }

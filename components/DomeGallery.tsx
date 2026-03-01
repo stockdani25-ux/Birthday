@@ -706,11 +706,11 @@ export default function DomeGallery({
     // Add romantic labels
     const labelLeft = document.createElement('div');
     labelLeft.className = 'romantic-label label-left font-playfair';
-    labelLeft.innerText = 'My';
+    labelLeft.innerText = 'You are so';
 
     const labelRight = document.createElement('div');
     labelRight.className = 'romantic-label label-right font-playfair';
-    labelRight.innerText = 'Everything';
+    labelRight.innerText = 'pretty woman';
 
     viewerRef.current?.appendChild(labelLeft);
     viewerRef.current?.appendChild(labelRight);
@@ -840,7 +840,7 @@ export default function DomeGallery({
     }
 
     .label-left {
-      left: 5%;
+      left: 10%;
       transform: translateY(-50%) translateX(-20px);
     }
 
